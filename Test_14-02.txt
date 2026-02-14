@@ -1,0 +1,295 @@
+Project Title
+Dockerized Flask Web Application with MySQL Database
+
+Problem Statement
+
+A startup company has developed a small web application using Python Flask that stores user information in a MySQL database. The development team is facing multiple issues:
+
+The application runs on one developer’s system but fails on another system.
+
+Dependency conflicts between Python versions and libraries.
+
+Manual database setup is required on every system.
+
+Deployment process is complex and inconsistent.
+
+The company wants a standardized deployment solution where:
+
+The application runs consistently on all systems.
+
+All dependencies are packaged together.
+
+The database runs in a separate isolated environment.
+
+The entire project can be started using a single command.
+
+Objective
+
+Build and containerize a Flask web application connected to a MySQL database using Docker and Docker Compose.
+
+The solution must:
+
+Use a Dockerfile for the Flask app.
+
+Use Docker Compose for multi-container setup.
+
+Separate application and database containers.
+
+Use environment variables for configuration.
+
+Run successfully using docker compose up command.
+
+FOLDER STRUCTURE
+
+docker-flask-project
+
+app
+app.py
+requirements.txt
+templates
+index.html
+
+Dockerfile
+docker-compose.yml
+.env
+README.md
+
+PROJECT REQUIREMENTS
+
+Flask application must connect to MySQL database.
+
+Application must allow inserting and displaying user data.
+
+Dockerfile must use official Python base image.
+
+Docker Compose must create two services:
+web service for Flask
+db service for MySQL
+
+Database data must persist using volumes.
+
+Application should run on port 5000.
+
+TEST PAPER
+
+Subject: Containerization with Docker
+Total Marks: 50
+Time: 2 Hours
+
+Section A Practical 30 Marks
+
+Question 1 10 Marks
+Write a Dockerfile for a Python Flask application that:
+Uses python 3.10 base image
+Sets working directory
+Copies project files
+Installs dependencies
+Exposes port 5000
+Runs the application
+
+
+Question 2 10 Marks
+Write Docker commands for the following:
+
+Build Docker image: 
+docker build -t flask-app .
+
+Run container: 
+docker run -d -p 5000:5000 --name flask-container flask-app
+
+List running containers:
+docker ps
+
+Stop a container:
+docker stop flask-container
+
+Remove a container:
+docker rm flask-container
+
+Remove an image:
+docker rmi flask-app
+
+
+Question 3 10 Marks
+Write a docker-compose.yml file that:
+Creates a Flask service
+Creates a MySQL service
+Connects both services
+Uses environment variables
+Maps required ports
+Uses volume for database persistence
+
+==============================================================================================================
+
+Section B Theory 20 Marks
+
+Question 4 Short Notes 10 Marks
+
+Explain the following:
+
+What is containerization
+-Containerization is a lightweight virtualization method where an application and its dependencies are packaged together into a container so it runs consistently across all environments.
+
+Difference between Virtual Machine and Docker
+| Virtual Machine  | Docker                |
+| ---------------- | --------------------- |
+| Heavy weight     | Lightweight           |
+| Includes full OS | Shares host OS kernel |
+| Slow startup     | Fast startup          |
+| Uses more RAM    | Uses less RAM         |
+
+What is Docker Hub?
+-Docker Hub is a cloud-based registry service used to store and share Docker images.
+-It provides official images like Python, MySQL, Nginx, etc.
+
+What is a Docker Image?
+-A Docker image is a read-only template that contains application code, libraries, dependencies, and configuration required to run an application.
+
+What is a Docker Container?
+-A Docker container is a running instance of a Docker image.
+-It is lightweight and isolated from other containers.
+
+
+Question 5 Scenario Based 10 Marks
+
+Your application works properly on your local system but fails in production due to missing libraries.
+Answer the following:
+How does Docker solve this issue?
+-Docker packages:
+Application code
+All dependencies
+Required libraries
+Environment configurations
+into a single image.
+-So the application runs the same in:
+Developer system
+Testing server
+Production server
+-This eliminates the “It works on my machine” problem.
+
+What best practices would you follow while creating Docker images?
+-Use official base images
+-Use specific image versions (avoid latest)
+-Keep image size small (use slim versions)
+-Use .dockerignore file
+-Install only required dependencies
+-Use multi-stage builds
+-Avoid running container as root
+-Use environment variables for configuration
+
+
+Five Important Interview Questions
+What is the difference between Docker image and Docker container?
+-Docker Image:
+A read-only template
+Contains application code, libraries, dependencies, and configurations
+Used to create containers
+Example: python:3.10, mysql:8.0
+-Think of it as a blueprint
+
+-Docker Container:
+A running instance of a Docker image
+It is isolated and lightweight
+Can be started, stopped, deleted
+-Think of it as a running machine created from blueprint
+
+| Docker Image   | Docker Container     |
+| -------------- | -------------------- |
+| Static         | Running              |
+| Blueprint      | Instance             |
+| Cannot execute | Executes application |
+
+
+Explain Docker architecture including client daemon and registry?
+-Docker follows a client-server architecture.
+-Docker Client:
+Command-line interface (docker build, docker run)
+Sends commands to Docker Daemon
+
+-Docker Daemon:
+Core engine of Docker
+Builds images
+Runs containers
+Manages networks and volumes
+
+-Docker Registry
+Stores Docker images
+Example: Docker Hub
+Used to pull and push images
+
+-Workflow
+User → Docker Client → Docker Daemon → Docker Registry
+
+When you run:
+docker run python
+
+Client sends request
+Daemon checks local image
+If not found → pulls from registry
+Creates and runs container
+
+
+What is Docker Compose and why is it used?
+-Docker Compose:
+A tool used to define and manage multi-container applications using a YAML file (docker-compose.yml).
+
+-Why it is Used?
+Run multiple containers together
+Define services in one file
+Set environment variables
+Configure networking
+Manage volumes
+
+Start everything with one command
+docker compose up
+
+-Example Use Case
+Flask app + MySQL database
+
+-Instead of running two separate commands, Compose runs both together.
+
+
+What are Docker volumes and why are they important?
+-Docker Volume
+A storage mechanism that allows data to persist outside the container.
+
+-Why Important?
+Without volumes:
+When container is deleted → data is lost
+
+With volumes:
+Data remains safe
+Used mainly for databases (MySQL, PostgreSQL)
+Allows backup and migration
+
+-Example
+volumes:
+  - mysql_data:/var/lib/mysql
+
+-This ensures MySQL data is not deleted even if container stops.
+
+
+What is the difference between CMD and ENTRYPOINT?
+Both are used to define the default command in Dockerfile.
+-CMD:
+Provides default command
+Can be overridden easily
+Used for arguments
+-Example:
+CMD ["python", "app.py"]
+-If you run:
+docker run image_name bash
+-It overrides CMD.
+
+-ENTRYPOINT:
+Defines fixed main command
+Harder to override
+Used when container should always run a specific command
+-Example:
+ENTRYPOINT ["python"]
+
+| CMD               | ENTRYPOINT            |
+| ----------------- | --------------------- |
+| Default command   | Main command          |
+| Easily overridden | Not easily overridden |
+| Flexible          | Strict                |
